@@ -4,9 +4,13 @@ This record covers the four compressed profiles and four generated headers in
 the migrated Native MFG implementation at af1182ca. The archive inspection
 found typed launch arguments, Vulkan resource descriptions, scalar values and
 references to byte ranges in the local SDK. It found no GPU program binaries,
-model coefficient arrays or game data in the eight audited files. Public
-release of the SDK-derived records and the associated local-execution code
-remains under review. The complete research history is retained privately.
+model coefficient arrays or game data in the eight audited files.
+
+The intended source release keeps the independent Vulkan executor, normalized
+execution contracts, generated tables, shared pair computation and direct
+multi-phase scheduling together. Readers use their own matching SDK library
+for the GPU programs and model parameters. The complete research history
+remains private while the maintainer decides what to publish.
 
 ## Local inputs and generated files
 
@@ -96,7 +100,7 @@ describe how the normalized rows are emitted and checked.
 | [Experiment log](DLSS_FRAME_GENERATION.md) | Historical measurements and observations. Several sections record investigations beyond the two pinned retail-release runs, including observations using a development SDK. The published-source decision should account for those sections as well as the numerical tables. |
 | Locally generated shader caches, raw trace output and test scratch files | Study inputs or byproducts kept outside the source-only release. The inherited shader recipe workflow describes its separate dependency on the user's game files. [Shader recipe format](shader_recipes.md). |
 
-## Verification and release treatment
+## Reproduction and planned source release
 
 The audit decompressed all four archives and checked every field against its
 expected structure or value type. It checked the references between launch
@@ -105,13 +109,15 @@ matched the output of the repository's CPU-only emitter byte for byte. Both
 1080p headers also matched a trace-only reconstruction from the normalized
 records. That reconstruction used recorded argument spans and slice
 descriptors in place of reading the SDK, so local SDK parsing, slice hashes
-and GPU execution were outside this check.
+and GPU execution were outside this check. The [reproduction guide](../tools/dlssg_stage_probe/profile/README.md)
+gives the commands for checking both geometry tables without an SDK and
+rebuilding both 1080p profiles with locally supplied SDK libraries.
 
-| Material | Release treatment |
+| Material | Planned release scope |
 | --- | --- |
-| Project-authored Vulkan orchestration, resource lifetimes, phase selection and tooling | Source release candidates under their applicable project licenses. The code that uses the private numerical ABI or loads local SDK slices is included in the technical and license review. |
+| Vulkan executor, resource management, shared pair computation and phase scheduling | Keep the implementation and its build entry points in scope for a reproducible source release. Document where it uses the observed numerical ABI and local SDK slices. |
 | SDK version identifiers, whole-library hashes and project measurements | Record provenance and distinguish measured values from hardware support claims. Keep observation counts and checks tied to their fixtures. |
-| Program names and offsets, dispatch geometry, layouts, recorded scalars and initialization metadata | Review the capture-derived records and generated headers together. Record unresolved scalar semantics and any unverified original capture provenance. |
+| Execution contracts, dispatch and resource tables | Keep the normalized captures, generator and generated headers together in the planned release. Record unresolved scalar semantics and capture provenance alongside the code that consumes them. |
 | Proprietary SDK binaries, extracted program binaries and actual coefficient bytes or weights | User-supplied local inputs only. |
 | Synthetic figures and the annotated game experiment | Keep source and attribution visible. Their results apply to the stated test conditions. |
 

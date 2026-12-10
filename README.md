@@ -97,9 +97,9 @@ checks. [Motion and readback results](docs/DLSS_FRAME_GENERATION.md)
 
 - [Native executor](gpu/upscale/native_mfg) contains the Vulkan path and the
   Full and Lite execution tables.
-- [CPU profile tools](tools/dlssg_stage_probe/profile/README.md) document
-  checking the geometry tables without game data. Rebuilding the execution
-  tables also needs the matching local NVIDIA library.
+- The [profile reproduction guide](tools/dlssg_stage_probe/profile/README.md)
+  shows how to verify both geometry tables from a fresh checkout and rebuild
+  the Full and Lite execution tables with the matching local NVIDIA libraries.
 - The [historical offscreen probe](tools/dlssg_stage_probe/run.sh) used synthetic
   inputs. Running the script currently requires a Vulkan test header from
   the original research repository's history.
