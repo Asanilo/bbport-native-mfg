@@ -33,8 +33,9 @@ within bbport's renderer.
 ## Build and run
 
 Use Linux x86-64 and a Vulkan 1.3 driver with NVIDIA NVX support. The direct
-path builds with headers exposing `VK_NVX_binary_import` revision 2 and
-`VK_NVX_image_view_handle` revision 3 or newer. It checks for kernel dispatch,
+path requires OpenSSL 3 or newer and Vulkan headers with at least
+`VK_NVX_binary_import` revision 2 and `VK_NVX_image_view_handle` revision 3.
+It checks for kernel dispatch,
 64-bit image-view handles, `shaderStorageImageWriteWithoutFormat` and the
 pinned FG library at runtime. The historical gameplay tests used NVIDIA
 driver 620.70.06.
@@ -115,6 +116,8 @@ components retain their own notices. [Upstream contributors](docs/CONTRIBUTORS_0
 
 NVIDIA supplies the DLSS models and runtime under its own
 [RTX SDK terms](https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt).
-The tracked execution tables describe program ranges, hashes, dispatches and
-resource layouts. The programs and model parameters are read from the local
-SDK. Bloodborne and its assets belong to their respective rights holders.
+The programs and model parameters are read from the local SDK. The planned
+release is source-only. See the [data provenance audit](docs/DATA_PROVENANCE.md)
+for the execution tables and their release review, [third-party notices](THIRD_PARTY_NOTICES.md)
+for dependency terms and the [legal disclaimer](DISCLAIMER.md) for the
+distribution policy.
