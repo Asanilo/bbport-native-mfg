@@ -27,7 +27,7 @@ What players and the launchers set. The menu, bbport.ini and the launcher write 
 | `BB_DISPLAY` | =N: the monitor to open the window on |
 | `BB_DLSS` | =0: no DLSS even on NVIDIA RTX |
 | `BB_DLSSG_CASCADE` | =1: experimental Linux DLSS cascade at 4x; two independent 2x features and an ABI 4 bridge |
-| `BB_DLSSG_DIRECT` | =1: native 3x to 6x Ada DLSS-G at profiled output resolutions with the 310.9.1 Linux release model |
+| `BB_DLSSG_DIRECT` | =1: native 3x to 6x Ada DLSS-G at profiled output resolutions with the supported Linux Lite (310.9.16) or Full (310.9.1) library |
 | `BB_DLSSG_LITE` | =0: select the full DLSS-G model on Linux (default: Lite with 310.9.16) |
 | `BB_DMEM_EXTRA_MB` | =N (0-2048, default 512): direct memory beyond the PS4's for the port's extras |
 | `BB_DMEM_MB` | =N: the game's direct memory size in MiB (PS4: 5056; raised for high resolutions and large heaps) |
@@ -39,7 +39,7 @@ What players and the launchers set. The menu, bbport.ini and the launcher write 
 | `BB_FPS` | =uncap (default) / 90 / 60 / 30: the frame rate (the launcher's) |
 | `BB_FPS_LIMIT` | =N: frame rate limit (the launcher's) |
 | `BB_FRAME_GEN` | =fsr3 / dlss / fsr_amd (1: fsr3): frame generation |
-| `BB_FRAME_GEN_MULTIPLIER` | =2..4: frames shown per rendered one with frame generation |
+| `BB_FRAME_GEN_MULTIPLIER` | Fixed number of output images per real frame. Native Ada DLSS-G supports 2x–6x at profiled outputs with the matching library. Other paths use their reported maximum. |
 | `BB_FRAME_STATS` | set: frame statistics in the log every 5 s and slow frames (the launcher's statistics switch) |
 | `BB_FSR411_DIR` | the FSR 4.1.1 assets folder (default fsr4_411) |
 | `BB_FSR411_VARIANT` | =int8 / fp8 / fp8emu / navi2 / lite: FSR 4.1.1 model variant (default: the menu's model) |

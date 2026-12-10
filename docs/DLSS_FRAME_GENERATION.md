@@ -2,9 +2,11 @@
 
 ## Play the native Ada candidate
 
-On branch `native/mfg`, the Linux RTX 4060 Laptop candidate defaults to NVIDIA 310.9.16 Lite and also supports the full 310.9.1 model. At 3x–6x it
-computes each intermediate directly from the same two game frames. The
-2x setting uses stock NGX. The earliest 4x cascade remains an optional comparison.
+The Native MFG implementation is on `main` in this standalone repository.
+The Linux RTX 4060 Laptop candidate defaults to NVIDIA 310.9.16 Lite and
+also supports the full 310.9.1 model. At 3x–6x it computes each intermediate
+directly from the same two game frames. The 2x setting uses stock NGX. The
+earliest 4x cascade remains an optional comparison.
 
 Select an output resolution and a DLSS preset in the graphics settings. To start at fixed 3x:
 
@@ -33,12 +35,11 @@ For a Lite session, keep only the target FG library across NGX's search
 directories (the player's DLSS folder and the folder beside bb-probe). This
 avoids an older stock FG library at 2x while direct uses the pinned Lite
 library. Stock 2x needs the updated `libbbport_dlss.so` from this candidate.
-The original full 3x–6x path still requires the 310.9.1 FG library. The local launcher defaults to Lite on the draw queue:
-`./out/native-mfg/play-mfg 1920x1080 quality 6`.
-Set `BB_DLSSG_LITE=0` on that command to select the separate full runtime.
-`play-mfg-lite` remains an explicit Lite entry. Set `BB_DLSSG_ASYNC=1` to
-opt into dedicated compute independently of the model. The Lite geometry table covers the same 36 output
-sizes as the full model. The creation parameter is documented in the
+The full 3x–6x path requires the 310.9.1 FG library. Use the `run.sh`
+command above with `BB_DLSSG_LITE=0` for Full. Set `BB_DLSSG_ASYNC=1`
+to opt into dedicated compute independently of the model. The Lite
+geometry table covers the same 36 output sizes as the full model. The
+creation parameter is documented in the
 [NVIDIA 310.9.16 SDK](https://github.com/NVIDIA/DLSS/blob/v310.9.16/include/nvsdk_ngx_defs_dlssg.h).
 
 At 1080p Quality on the RTX 4060 Laptop, the stock command stream confirmed
@@ -704,9 +705,12 @@ candidate at each third using nearest-neighbor enlargement.
 
 ![GPU readback of the endpoints and color candidates](figures/dlssg-ada-thirds.png)
 
-Run `tools/dlssg_stage_probe/run.sh` in a full clone of this fork on the
-4060 to reproduce the offscreen geometry test. It uses the Linux x86-64
-310.9.1 release in `$DLSS_SDK_ROOT` (defaults to `out/deps/dlss-sdk`),
+The offscreen geometry test was run on the 4060 using
+`tools/dlssg_stage_probe/run.sh`. The script reads `vk_test_context.h` from
+commit `3630bc52` in the original research repository. Re-running the
+historical command requires that header from the original checkout. It also
+uses the Linux x86-64 310.9.1 release in `$DLSS_SDK_ROOT`
+(defaults to `out/deps/dlss-sdk`),
 a C++20 compiler, Vulkan, liblz4 and Python 3.10+. The script builds under
 the main checkout's `out/native-mfg`, takes the project GPU lock, then cleans
 up. Set `BB_MFG_FIXTURE_RGB` to an existing private directory to save four
